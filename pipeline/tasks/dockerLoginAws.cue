@@ -48,7 +48,7 @@ import (
 			"-c",
 		]
 		args: [
-			"aws ecr get-login-password --profile $(params.awsProfile) --region $(params.awsRegion)  > $(workspaces.shared.path)/.ecr-credentials.txt",
+			"aws ecr get-login-password --profile $(params.awsProfile) --region $(params.awsRegion)  > /workspace/.ecr-credentials.txt",
 		]
 		env: [{
 			name:  "AWS_SHARED_CREDENTIALS_FILE"
@@ -67,7 +67,7 @@ import (
 			"-c",
 		]
 		args: [
-			"cat $(workspaces.shared.path)/.ecr-credentials.txt | docker --config=$(workspaces.shared.path)/$(params.gitCheckoutSubDirectory)/dockerconfig login --password-stdin --username AWS $(params.imageRegistryPath)",
+			"cat /workspace/.ecr-credentials.txt | docker --config=$(workspaces.shared.path)/$(params.gitCheckoutSubDirectory)/dockerconfig login --password-stdin --username AWS $(params.imageRegistryPath)",
 		]
 	}]
 	volumes: [{
